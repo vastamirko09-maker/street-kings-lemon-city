@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #070709; }
+body { color: #E9E7EE; font-family: var(--font-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #A855F7; color: #fff; }
+:focus-visible { outline: 2px solid #A855F7; outline-offset: 3px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@layer components {
+  .glass { background: linear-gradient(145deg, rgba(20,18,30,.75), rgba(10,10,16,.6)); backdrop-filter: blur(16px); border: 1px solid rgba(139,92,246,.18); }
+  .glow-card { transition: border-color .3s, box-shadow .3s, transform .3s; }
+  .glow-card:hover { border-color: rgba(168,85,247,.7); box-shadow: 0 0 0 1px rgba(168,85,247,.35), 0 0 45px -10px rgba(168,85,247,.6); }
+  .input { width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(139,92,246,.25); border-radius: .75rem; padding: .7rem .9rem; font-size: .9rem; color: #E9E7EE; }
+  .input::placeholder { color: #6d6b78; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .8rem 1.4rem; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn-primary { background: linear-gradient(135deg, #8B5CF6, #A855F7); color: #fff; box-shadow: 0 0 30px -6px rgba(168,85,247,.8); }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary:disabled { opacity: .4; box-shadow: none; transform: none; cursor: not-allowed; }
+  .btn-ghost { border: 1px solid rgba(233,231,238,.2); }
+  .btn-ghost:hover { border-color: #A855F7; background: rgba(168,85,247,.1); }
+}
+.grid-floor {
+  background-image: linear-gradient(rgba(168,85,247,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,.35) 1px, transparent 1px);
+  background-size: 64px 64px; transform: perspective(500px) rotateX(62deg); transform-origin: center top;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  animation: floor 3s linear infinite;
+}
+@keyframes floor { to { background-position: 0 64px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
