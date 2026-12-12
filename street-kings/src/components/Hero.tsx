@@ -3,7 +3,12 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
-import type { SceneApi } from "./HeroDriftScene";
+type SceneApi = {
+  rev?: () => void;
+  setMode?: (mode: string) => void;
+  triggerAntilag?: () => void;
+  rotate90?: () => void;
+};
 
 const Scene = dynamic(() => import("./HeroDriftScene"), { ssr: false });
 
