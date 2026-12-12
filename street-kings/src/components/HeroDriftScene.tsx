@@ -381,11 +381,4 @@ export default function HeroDriftScene() {
       </div>
     </div>
   );
-
-  export interface SceneApi {
-  rev: () => void;
-  setMode?: (mode: string) => void;
-  triggerAntilag?: () => void;
-  rotate90?: () => void;
-}
 }
