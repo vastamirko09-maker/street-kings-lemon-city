@@ -3,6 +3,7 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Environment, MeshReflectorMaterial, OrbitControls, useGLTF, Html } from '@react-three/drei';
 type SceneApi = {
   rev?: () => void;
   setMode?: (mode: string) => void;
