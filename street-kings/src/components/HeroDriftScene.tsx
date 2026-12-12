@@ -268,7 +268,12 @@ function LoaderFallback() {
     </Html>
   );
 }
-
+export type SceneApi = {
+  rev?: () => void;
+  setMode?: (mode: string) => void;
+  triggerAntilag?: () => void;
+  rotate90?: () => void;
+};
 export default function HeroDriftScene() {
   const [revving, setRevving] = useState(false);
   // Se il modello .glb originale punta di muso invece che di coda, cambia questo valore (0, Math.PI, Math.PI/2, -Math.PI/2)
