@@ -52,7 +52,7 @@ e.preventDefault(); api.current?.rev?.();
           </div>
         </motion.div>
         <motion.div initial={false} animate={slam ? { opacity: 1 } : { opacity: 0 }} transition={{ delay: 0.8 }} className="pointer-events-auto mt-auto pb-10 flex flex-col items-center gap-2">
-          <button onClick={() => api.current?.rev()} className="btn btn-ghost font-display text-xl tracking-widest"><Flame size={18} className="text-neon" />SGASA / ANTILAG</button>
+          <button onClick={() => api.current?.rev?.()} className="btn btn-ghost font-display text-xl tracking-widest"><Flame size={18} className="text-neon" />SGASA / ANTILAG</button>
           <span className="text-xs text-steel">oppure premi SPAZIO</span>
         </motion.div>
       </div>
