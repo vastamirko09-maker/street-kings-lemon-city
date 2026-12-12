@@ -30,7 +30,7 @@ export default function Hero({ started }: { started: boolean }) {
       if (e.code !== "Space") return;
       const t = e.target as HTMLElement;
       if (["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(t.tagName) || window.scrollY > window.innerHeight * 0.7) return;
-      e.preventDefault(); api.current?.rev();
+e.preventDefault(); api.current?.rev?.();
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [started]);
