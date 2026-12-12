@@ -273,12 +273,7 @@ function LoaderFallback() {
     </Html>
   );
 }
-export type SceneApi = {
-  rev?: () => void;
-  setMode?: (mode: string) => void;
-  triggerAntilag?: () => void;
-  rotate90?: () => void;
-};
+
 export default function HeroDriftScene({
   apiRef,
   onBlast,
