@@ -279,7 +279,13 @@ export type SceneApi = {
   triggerAntilag?: () => void;
   rotate90?: () => void;
 };
-export default function HeroDriftScene() {
+export default function HeroDriftScene({
+  apiRef,
+  onBlast,
+}: {
+  apiRef?: React.MutableRefObject<SceneApi | null>;
+  onBlast?: () => void;
+}) {
   const [revving, setRevving] = useState(false);
   // Se il modello .glb originale punta di muso invece che di coda, cambia questo valore (0, Math.PI, Math.PI/2, -Math.PI/2)
   const [modelRotationY, setModelRotationY] = useState(0);
@@ -289,7 +295,23 @@ export default function HeroDriftScene() {
     playAntilagSound();
     setTimeout(() => setRevving(false), 1450);
   }, []);
-
+useEffect(() => {
+    if (!apiRef) return;
+    apiRef.current = {
+      rev: () => {
+        triggerAntilag();
+        onBlast?.();
+      },
+      triggerAntilag: () => {
+        triggerAntilag();
+        onBlast?.();
+      },
+      rotate90: () => setModelRotationY((r) => r + Math.PI / 2),
+    };
+    return () => {
+      if (apiRef) apiRef.current = null;
+    };
+  }, [apiRef, onBlast, triggerAntilag]);
   // Attiva con barra spaziatrice
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
